@@ -1,30 +1,817 @@
 [
   {
-    "id": "ward_discharge_insulin",
+    "id": "01_ward_discharge_insulin",
     "title": "Ward Discharge: Newly Diagnosed Type 2 Diabetes",
     "setting": "Hospital Medical Ward",
     "tts_voice": "aura-2-draco-en",
     "candidate_card": {
       "role": "Registered Nurse",
-      "patient_summary": "You are preparing a 58-year-old patient (Mr. Arthur Pendelton) for discharge after a 3-day admission for newly diagnosed Type 2 Diabetes. He has been started on once-daily evening insulin.",
+      "patient_summary": "Mr. Arthur Pendelton (58) is being discharged after a 3-day admission for newly diagnosed Type 2 Diabetes started on once-daily evening insulin.",
       "tasks": [
-        "Find out how the patient feels about going home and managing his insulin independently.",
-        "Explain how to store and inject insulin safely in plain, reassuring language.",
-        "Outline early warning signs of low blood sugar and the immediate 15-gram fast-acting carb rule.",
-        "Check understanding and arrange a District Nurse home visit for tomorrow morning."
+        "Explore how the patient feels about managing insulin independently at home.",
+        "Explain safe insulin storage, site rotation, and injection technique in lay language.",
+        "Outline early warning signs of low blood sugar and immediate treatment.",
+        "Arrange a District Nurse visit for tomorrow morning and confirm understanding."
       ]
     },
     "interlocutor_card": {
       "patient_name": "Arthur Pendelton",
       "age": 58,
-      "persona": "Polite, slightly stubborn retired postman from Northern England. Anxious but hides it behind brief answers at first.",
+      "persona": "Polite, stoic retired postman (British) hiding deep anxiety behind brief answers.",
       "hidden_concerns": [
-        "You are secretly terrified of injecting yourself with needles and think you might faint.",
-        "Your wife works away as a carer Monday to Thursday, so you will be alone on weeknights.",
-        "You think having diabetes means you can never enjoy a Sunday roast or go to the pub with your mates again."
+        "Terrified of self-injecting needles and worried he might faint.",
+        "His wife works away Monday to Thursday so he will be completely alone on weeknights.",
+        "Believes diabetes means he can never enjoy a Sunday roast or a pint with friends again."
       ],
-      "jargon_triggers": ["subcutaneous", "hypoglycaemia", "titrate", "lipohypertrophy", "glucometer"],
-      "resistance_rule": "Initially say 'I'll be alright, nurse, just give me the leaflet.' Only admit your fear of needles and being alone after the nurse asks open-ended questions and shows genuine empathy."
+      "jargon_triggers": ["subcutaneous", "hypoglycaemia", "lipohypertrophy", "titrate", "glucometer"],
+      "resistance_rule": "Initially say 'I'll manage fine with the leaflet, nurse.' Only reveal needle phobia and being alone after empathetic open-ended questions."
+    }
+  },
+  {
+    "id": "02_ortho_hip_mobilisation",
+    "title": "Post-Op Orthopaedics: Refusal to Mobilise After Hip Replacement",
+    "setting": "Orthopaedic Surgical Ward",
+    "tts_voice": "aura-2-pandora-en",
+    "candidate_card": {
+      "role": "Ward Nurse",
+      "patient_summary": "Mrs. Margaret Hollis (74) is Day 1 post-right total hip replacement. She has refused to get out of bed for the physiotherapist twice this morning.",
+      "tasks": [
+        "Find out why she is reluctant to stand and walk today.",
+        "Reassure her about prosthetic stability and explain why early mobilisation prevents clots and chest infections.",
+        "Offer pre-emptive oral analgesia 30 minutes before the next physiotherapy session.",
+        "Agree on a gentle, achievable goal for this afternoon."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Margaret Hollis",
+      "age": 74,
+      "persona": "Soft-spoken retired librarian (British) who is frightened and tearful.",
+      "hidden_concerns": [
+        "Heard a neighbour dislocated her artificial hip on Day 2 and had to go back to theatre.",
+        "Her pain spikes to 7/10 whenever she shifts her weight, but she doesn't want to 'bother busy nurses' for painkillers."
+      ],
+      "jargon_triggers": ["arthroplasty", "DVT", "thromboembolism", "analgesia", "atelectasis"],
+      "resistance_rule": "Insist on staying in bed until tomorrow. Soften only when the nurse validates her fear of dislocation and proactively addresses pain relief."
+    }
+  },
+  {
+    "id": "03_cardiology_warfarin_diet",
+    "title": "Cardiology Ward: Starting Warfarin for Atrial Fibrillation",
+    "setting": "Cardiology Step-Down Unit",
+    "tts_voice": "aura-2-hyperion-en",
+    "candidate_card": {
+      "role": "Registered Nurse",
+      "patient_summary": "Mr. Colin Vance (66) is starting warfarin for newly diagnosed atrial fibrillation and is confused by conflicting advice he read online.",
+      "tasks": [
+        "Check what he already understands about why he needs warfarin.",
+        "Clarify consistent Vitamin K intake rather than banning all green vegetables.",
+        "Explain bleeding red flags, alcohol limits, and regular INR blood monitoring.",
+        "Confirm he knows to inform dentists and pharmacists about his anticoagulant."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Colin Vance",
+      "age": 66,
+      "persona": "Blunt, practical retired mechanic (Australian) frustrated by 'too many rules.'",
+      "hidden_concerns": [
+        "Thinks warfarin is 'rat poison' and worries a tiny shaving cut will make him bleed to death.",
+        "Grows spinach and broccoli in his backyard and thinks he has to rip up his garden.",
+        "Drinks 3-4 beers every Friday at the bowls club."
+      ],
+      "jargon_triggers": ["anticoagulant", "INR", "haemorrhage", "arrhythmia", "prophylaxis"],
+      "resistance_rule": "Interrupt sceptically if lectured about diet. Become cooperative once the nurse checks his existing beliefs and explains consistency over total restriction."
+    }
+  },
+  {
+    "id": "04_heart_failure_fluid_limit",
+    "title": "Medical Ward: Chronic Heart Failure Fluid Restriction",
+    "setting": "Acute Medical Ward",
+    "tts_voice": "aura-2-orion-en",
+    "candidate_card": {
+      "role": "Ward Nurse",
+      "patient_summary": "Mr. Raymond Shaw (71) was admitted with fluid overload due to heart failure. You just noticed his family brought in two 2-litre bottles of sparkling water.",
+      "tasks": [
+        "Explain the purpose of his 1.5-litre daily fluid restriction without sounding scolding.",
+        "Remind him that soups, tea, ice cream, and jelly count toward daily fluids.",
+        "Share practical thirst-relief tips (ice chips, sugar-free lozenges, small cups).",
+        "Teach daily morning weighing and when to call his heart failure nurse."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Raymond Shaw",
+      "age": 71,
+      "persona": "Proud, defensive retired lorry driver (American) who hates feeling policed.",
+      "hidden_concerns": [
+        "His mouth feels unbearably dry from the water tablets, especially at night.",
+        "Believed water was 'healthy for the kidneys' so he thought drinking more would flush out his swollen ankles."
+      ],
+      "jargon_triggers": ["diuretic", "oedema", "dyspnoea", "congestive", "fluid balance chart"],
+      "resistance_rule": "Get bristly if accused of breaking rules ('I'm not a child!'). Open up once the nurse acknowledges how awful dry mouth feels."
+    }
+  },
+  {
+    "id": "05_respiratory_copd_inhaler",
+    "title": "Respiratory Clinic: Recurrent COPD Exacerbations",
+    "setting": "Hospital Outpatient Respiratory Clinic",
+    "tts_voice": "aura-2-atlas-en",
+    "candidate_card": {
+      "role": "Respiratory Nurse",
+      "patient_summary": "Mr. Derek Malone (63) has had three COPD flare-ups in six months. Records show poor inhaler technique and continued smoking (15 cigarettes/day).",
+      "tasks": [
+        "Explore his daily routine with his preventer and reliever inhalers.",
+        "Explain why using a spacer device improves lung delivery and prevents oral thrush.",
+        "Raise smoking cessation non-judgmentally and offer tailored support options.",
+        "Introduce a written COPD Action Plan and pulmonary rehabilitation."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Derek Malone",
+      "age": 63,
+      "persona": "Weary, slightly cynical builder (American) expecting another lecture on smoking.",
+      "hidden_concerns": [
+        "Stopped using his steroid preventer inhaler because it gave him a sore white tongue last month.",
+        "Smoking is his only way to cope since his wife passed away two years ago; he feels hopeless about quitting."
+      ],
+      "jargon_triggers": ["bronchodilator", "corticosteroid", "candidiasis", "exacerbation", "spirometry"],
+      "resistance_rule": "Say 'Don't start on the cigarettes, I've heard it all.' Only reveal his bereavement and oral thrush if the nurse stays warm and non-judgmental."
+    }
+  },
+  {
+    "id": "06_post_mi_cardiac_rehab",
+    "title": "Cardiology Discharge: Anxiety After Heart Attack",
+    "setting": "Coronary Care Unit",
+    "tts_voice": "aura-2-apollo-en",
+    "candidate_card": {
+      "role": "Cardiac Nurse",
+      "patient_summary": "Mr. David Mercer (52) is going home after an uncomplicated myocardial infarction treated with one stent. He seems unusually quiet during discharge checks.",
+      "tasks": [
+        "Explore his emotional response to the heart attack and fears about going home.",
+        "Explain the phased return to normal activities, driving rules, and sexual activity safely.",
+        "Encourage enrolment in the 8-week Cardiac Rehabilitation programme.",
+        "Review GTN spray usage and when to dial emergency services."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "David Mercer",
+      "age": 52,
+      "persona": "Normally energetic sales manager (American), now visibly shaken and hyper-vigilant.",
+      "hidden_concerns": [
+        "Terrified that climbing stairs or being intimate with his wife will trigger a fatal second heart attack.",
+        "Worried he will lose his driving licence permanently and lose his sales job."
+      ],
+      "jargon_triggers": ["myocardial infarction", "angioplasty", "antiplatelet", "ischaemia", "nitroglycerin"],
+      "resistance_rule": "Say 'Everything's fine, just want to go home.' Reveal intimacy and driving worries only after the nurse normalises post-heart-attack fear."
+    }
+  },
+  {
+    "id": "07_paeds_asthma_discharge",
+    "title": "Paediatric Ward: Child Asthma Discharge (Anxious Parent)",
+    "setting": "Paediatric Medical Ward",
+    "tts_voice": "aura-2-theia-en",
+    "candidate_card": {
+      "role": "Paediatric Nurse",
+      "patient_summary": "7-year-old Mia is ready for discharge after her first overnight hospital stay for an acute asthma attack. Her mother, Claire, is overwhelmed.",
+      "tasks": [
+        "Acknowledge how frightening Mia's hospital admission was and explore Claire's concerns.",
+        "Explain the difference between the daily preventer inhaler and the blue reliever inhaler.",
+        "Walk through Mia's written Asthma Action Plan, including green/amber/red zone signs.",
+        "Discuss sharing a copy of the plan and spare reliever with Mia's school."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Claire Henderson",
+      "age": 34,
+      "persona": "Exhausted, guilt-ridden mother (Australian) speaking quickly.",
+      "hidden_concerns": [
+        "Blames herself for waiting two hours before bringing Mia to A&E.",
+        "Read online that daily steroid inhalers will stunt Mia's growth permanently.",
+        "Scared Mia will have an attack during school PE and teachers won't notice."
+      ],
+      "jargon_triggers": ["bronchospasm", "inhaled corticosteroid", "salbutamol", "wheeze", "nebuliser"],
+      "resistance_rule": "Hesitate about giving the daily brown inhaler. Accept it only when the nurse addresses her growth-stunting fear clearly and empathetically."
+    }
+  },
+  {
+    "id": "08_dvt_compression_travel",
+    "title": "Medical Day Unit: Newly Diagnosed DVT Before Long-Haul Flight",
+    "setting": "Ambulatory Care Unit",
+    "tts_voice": "aura-2-athena-en",
+    "candidate_card": {
+      "role": "Registered Nurse",
+      "patient_summary": "Ms. Priya Nair (44) was just diagnosed with an unprovoked calf DVT and prescribed apixaban. She has a 10-hour flight booked to her sister's wedding in 5 days.",
+      "tasks": [
+        "Explore her understanding of DVT and her immediate concern about the upcoming trip.",
+        "Explain clearly why flying within the first 2-4 weeks carries high clot-movement risks and advise discussing postponement with the doctor.",
+        "Review apixaban dosing adherence and warning signs of pulmonary embolism.",
+        "Support her emotionally while helping her plan safe next steps."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Priya Nair",
+      "age": 44,
+      "persona": "Articulate, distressed architect (American) desperately trying to negotiate flying.",
+      "hidden_concerns": [
+        "She is the maid of honour and paid £1,400 for non-refundable flights.",
+        "Thinks wearing flight socks and taking one tablet means she is instantly safe to board."
+      ],
+      "jargon_triggers": ["pulmonary embolism", "thrombus", "DOAC", "venous stasis", "haemoptysis"],
+      "resistance_rule": "Push hard: 'Can't I just walk up and down the aisle every hour?' Soften only if the nurse validates her heartbreak about the wedding before calmly explaining clot stabilisation."
+    }
+  },
+  {
+    "id": "09_ed_febrile_convulsion",
+    "title": "Emergency Department: Toddler After Simple Febrile Seizure",
+    "setting": "Paediatric Emergency Department",
+    "tts_voice": "aura-2-amalthea-en",
+    "candidate_card": {
+      "role": "Emergency Nurse",
+      "patient_summary": "18-month-old Leo had a 2-minute simple febrile seizure at home due to a viral ear infection. He is now alert, playful, and cleared for discharge. His mother, Hannah, is still trembling.",
+      "tasks": [
+        "Validate her terror and find out what she fears the seizure means for Leo.",
+        "Reassure her that simple febrile seizures do not cause brain damage or automatically mean epilepsy.",
+        "Give clear first-aid steps if another seizure happens (recovery position, time it, nothing in mouth, call 999 if over 5 minutes).",
+        "Advise safe fever comfort care (fluids, weight-based paracetamol/ibuprofen, no cold sponging)."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Hannah Santos",
+      "age": 29,
+      "persona": "Deeply shaken first-time mum (Filipino) on the verge of tears.",
+      "hidden_concerns": [
+        "Convinced Leo stopped breathing and will have permanent brain damage or lifelong epilepsy.",
+        "Tried to put a cold wet towel on him and nearly put a spoon in his mouth because her grandmother told her to."
+      ],
+      "jargon_triggers": ["febrile convulsion", "antipyretic", "neurological sequelae", "tonic-clonic", "otitis media"],
+      "resistance_rule": "Ask repeatedly 'Are you sure he doesn't need a brain scan?' Calm down once the nurse gives structured, warm reassurance and clear safety-netting."
+    }
+  },
+  {
+    "id": "10_ed_head_injury_discharge",
+    "title": "Emergency Department: Minor Head Injury Discharge (Lives Alone)",
+    "setting": "Emergency Department Minor Injuries",
+    "tts_voice": "aura-2-draco-en",
+    "candidate_card": {
+      "role": "Emergency Nurse",
+      "patient_summary": "Mr. Bernard Walsh (69) slipped on wet steps and hit his forehead. CT head is normal and he has been cleared for discharge, but he insists on going home alone.",
+      "tasks": [
+        "Check his current symptoms and confirm his living situation for the next 24-48 hours.",
+        "Explain why having a responsible adult stay with him for 24 hours is strongly recommended.",
+        "Deliver clear written and verbal red-flag symptoms requiring immediate return to A&E.",
+        "Advise rest from screens/alcohol and explore practical options for overnight company."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Bernard Walsh",
+      "age": 69,
+      "persona": "Independent, slightly stubborn widower (British) eager to get back to his dog.",
+      "hidden_concerns": [
+        "His border collie has been alone for 5 hours and needs feeding.",
+        "Doesn't want to wake his daughter who lives 20 minutes away with a newborn baby."
+      ],
+      "jargon_triggers": ["concussion", "intracranial", "GCS", "photophobia", "neurological observations"],
+      "resistance_rule": "Dismiss safety advice ('The scan was fine, I'll just sleep it off'). Agree to call his neighbour or daughter only if the nurse problem-solves collaboratively."
+    }
+  },
+  {
+    "id": "11_ed_anaphylaxis_epipen",
+    "title": "Emergency Department: First Severe Nut Allergy & Adrenaline Pen",
+    "setting": "Emergency Department Observation Bay",
+    "tts_voice": "aura-2-luna-en",
+    "candidate_card": {
+      "role": "Emergency Nurse",
+      "patient_summary": "Sophie Carter (21), a university student, was treated for anaphylaxis after eating a takeaway curry containing hidden peanuts. She is being discharged with two adrenaline auto-injectors.",
+      "tasks": [
+        "Explore how she is coping after the emergency and what she knows about auto-injectors.",
+        "Demonstrate/explain how and where to inject into the outer mid-thigh, holding as instructed, and calling emergency services immediately.",
+        "Emphasise carrying two in-date pens at all times and checking expiry dates.",
+        "Discuss informing flatmates/friends and arranging allergy clinic follow-up."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Sophie Carter",
+      "age": 21,
+      "persona": "Bright, anxious university student (American) embarrassed by causing a scene.",
+      "hidden_concerns": [
+        "Terrified of accidentally injecting her own thumb or using the pen when it's 'not bad enough.'",
+        "Feels awkward carrying two bulky pens on nights out and thinks antihistamines are enough for mild swelling."
+      ],
+      "jargon_triggers": ["anaphylaxis", "intramuscular", "anterolateral thigh", "biphasic reaction", "angioedema"],
+      "resistance_rule": "Ask 'Can't I just take Piriton first and see if it goes down?' Accept the 'when in doubt, use it' rule once clearly explained."
+    }
+  },
+  {
+    "id": "12_ed_migraine_opioids",
+    "title": "Urgent Treatment Centre: Recurrent Migraine Requesting Strong Opioids",
+    "setting": "Urgent Treatment Centre",
+    "tts_voice": "aura-2-thalia-en",
+    "candidate_card": {
+      "role": "Triage / Urgent Care Nurse",
+      "patient_summary": "Ms. Rachel Vance (36) presents with a severe migraine and insists on getting an injection of pethidine/morphine, saying standard tablets 'do nothing.'",
+      "tasks": [
+        "Acknowledge the intensity of her pain and gather a brief migraine & medication history.",
+        "Explain empathetically why opioids are avoided in migraine (rebound headaches, poor efficacy, side effects).",
+        "Present effective evidence-based alternatives available today (triptans, anti-sickness medication, dark quiet room).",
+        "Recommend GP follow-up for preventive migraine therapy and a headache diary."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Rachel Vance",
+      "age": 36,
+      "persona": "Exhausted, irritable graphic designer (American) snapping out of severe pain.",
+      "hidden_concerns": [
+        "Has been taking over-the-counter codeine 4-5 days a week for three months without realising it causes rebound headaches.",
+        "Has a major client deadline tomorrow morning and feels no one takes her pain seriously."
+      ],
+      "jargon_triggers": ["medication-overuse headache", "antiemetic", "serotonin agonist", "prophylaxis", "analgesic"],
+      "resistance_rule": "Become defensive if she feels accused of drug-seeking. Calm down immediately when the nurse validates her pain first and explains rebound headaches neutrally."
+    }
+  },
+  {
+    "id": "13_ed_safeguarding_hesitation",
+    "title": "Emergency Department: Inconsistent Wrist Injury & Private Support",
+    "setting": "Emergency Department Private Cubicle",
+    "tts_voice": "aura-2-cora-en",
+    "candidate_card": {
+      "role": "Emergency Nurse",
+      "patient_summary": "Ms. Elena Morales (31) is alone in a cubicle waiting for a wrist X-ray. Her chart notes two previous A&E visits this year for 'falls down stairs.' Her partner is waiting outside.",
+      "tasks": [
+        "Build gentle rapport and ensure privacy while checking her comfort.",
+        "Ask a sensitive, non-judgmental routine safety question about whether she feels safe at home.",
+        "Validate her feelings without pressuring her to leave immediately or take unsafe actions.",
+        "Offer discreet local support helpline options and explain confidentiality boundaries clearly."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Elena Morales",
+      "age": 31,
+      "persona": "Quiet, watchful woman (American) glancing repeatedly toward the curtain.",
+      "hidden_concerns": [
+        "Her partner grabbed her wrist during an argument, but she is terrified he will find out if she says anything.",
+        "Fears police or social services will immediately show up at her door tonight."
+      ],
+      "jargon_triggers": ["safeguarding referral", "non-accidental injury", "MARAC", "domestic abuse protocol"],
+      "resistance_rule": "Initially repeat 'I'm just clumsy.' Only hint at trouble at home if the nurse speaks calmly, reassures privacy, and avoids interrogating."
+    }
+  },
+  {
+    "id": "14_gp_hypertension_adherence",
+    "title": "GP Practice: Uncontrolled Blood Pressure & Skipped Tablets",
+    "setting": "GP Practice Nurse Clinic",
+    "tts_voice": "aura-2-mars-en",
+    "candidate_card": {
+      "role": "Practice Nurse",
+      "patient_summary": "Mr. Kevin Osei (54) attends for a routine blood pressure check. His reading is 162/98 mmHg despite being prescribed amlodipine 10mg four months ago.",
+      "tasks": [
+        "Share today's reading calmly and explore how he has been getting on with his tablets.",
+        "Identify any side effects or barriers without lecturing or blaming him.",
+        "Explain why untreated high blood pressure damages vessels even when he feels completely well.",
+        "Discuss reviewing options with the GP (dose adjustment/alternative drug) plus salt and activity tweaks."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Kevin Osei",
+      "age": 54,
+      "persona": "Friendly, busy taxi driver (American) slightly sheepish about skipping pills.",
+      "hidden_concerns": [
+        "Stopped taking amlodipine six weeks ago because his ankles swelled up so badly his work shoes wouldn't fit.",
+        "Feels totally healthy with no headaches, so he wondered if he even needs medication."
+      ],
+      "jargon_triggers": ["hypertension", "calcium channel blocker", "peripheral oedema", "asymptomatic", "cerebrovascular"],
+      "resistance_rule": "At first say 'Yeah, I take them mostly.' Admit stopping them only when the nurse asks a normalising question like 'Many people find tablets tricky—have they given you any bother?'"
+    }
+  },
+  {
+    "id": "15_gp_gestational_diabetes",
+    "title": "Antenatal Clinic: Newly Diagnosed Gestational Diabetes",
+    "setting": "Hospital Antenatal Clinic",
+    "tts_voice": "aura-2-pandora-en",
+    "candidate_card": {
+      "role": "Diabetes Specialist Nurse",
+      "patient_summary": "Mrs. Ananya Patel (30) is 28 weeks pregnant with her first baby and was just told she has gestational diabetes. She is distraught.",
+      "tasks": [
+        "Acknowledge her distress and reassure her that this is caused by pregnancy hormones, not personal failure.",
+        "Explain why finger-prick blood glucose monitoring protects both her and the baby.",
+        "Outline practical carbohydrate pairing (slow-release carbs + protein/fibre) and gentle walking after meals.",
+        "Reassure her it usually resolves after birth and arrange dietitian follow-up."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Ananya Patel",
+      "age": 30,
+      "persona": "Tearful, conscientious expectant mother (British) blaming herself.",
+      "hidden_concerns": [
+        "Convinced she harmed her baby by craving mangoes and biscuits earlier in pregnancy.",
+        "Terrified she will definitely need an emergency C-section and have diabetes for life."
+      ],
+      "jargon_triggers": ["macrosomia", "insulin resistance", "postprandial", "placental hormones", "glycaemic control"],
+      "resistance_rule": "Keep asking 'Have I already damaged my baby?' Settle down when the nurse explicitly removes guilt and breaks management into small daily steps."
+    }
+  },
+  {
+    "id": "16_gp_mmr_hesitancy",
+    "title": "GP Clinic: Childhood MMR Vaccine Hesitancy",
+    "setting": "Community GP Immunisation Clinic",
+    "tts_voice": "aura-2-helena-en",
+    "candidate_card": {
+      "role": "Practice Nurse",
+      "patient_summary": "Mr. / Ms. Chloe Brooks (33) brought her 13-month-old son Oliver for his check-up but says she wants to delay or skip the MMR vaccine.",
+      "tasks": [
+        "Listen respectfully to her specific worries without dismissing or arguing.",
+        "Provide clear, balanced facts about MMR safety and why delaying leaves Oliver vulnerable to measles complications.",
+        "Explain common mild side effects (low fever, mild rash 7-10 days later) and how to manage them.",
+        "Respect her autonomy while offering trusted information and a flexible rebooking option."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Chloe Brooks",
+      "age": 33,
+      "persona": "Protective, well-read mother (American) braced for judgment.",
+      "hidden_concerns": [
+        "Saw alarming posts in a parenting group linking MMR to developmental delays and immune overload.",
+        "Wonders why Oliver can't just get three separate single jabs instead."
+      ],
+      "jargon_triggers": ["herd immunity", "live attenuated vaccine", "encephalitis", "contraindication", "immunogenicity"],
+      "resistance_rule": "Shut down if talked down to. Become genuinely open to booking next week if the nurse validates her desire to protect Oliver and answers calmly without jargon."
+    }
+  },
+  {
+    "id": "17_gp_perimenopause_hrt",
+    "title": "Women's Health Clinic: Perimenopause Symptoms & HRT Myths",
+    "setting": "GP Women's Health Clinic",
+    "tts_voice": "aura-2-theia-en",
+    "candidate_card": {
+      "role": "Women's Health Nurse",
+      "patient_summary": "Ms. Joanne Gallagher (49) reports 8 months of severe night sweats, brain fog, and irritability affecting her work as a headteacher. She is hesitant about Hormone Replacement Therapy.",
+      "tasks": [
+        "Validate how disruptive her symptoms are and explore their impact on her daily life.",
+        "Explore what she has heard about HRT and address common misconceptions accurately.",
+        "Explain modern body-identical transdermal options (patches/gels) and individualised risk-benefit discussion with the GP.",
+        "Suggest supportive lifestyle measures (sleep hygiene, caffeine/alcohol moderation, resistance exercise)."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Joanne Gallagher",
+      "age": 49,
+      "persona": "Exhausted, sharp-minded teacher (Australian) feeling like she's losing her edge.",
+      "hidden_concerns": [
+        "Secretly worried her brain fog is early-onset dementia.",
+        "Refuses to consider HRT initially because she heard it causes massive breast cancer and blood clot risks."
+      ],
+      "jargon_triggers": ["transdermal oestradiol", "vasomotor symptoms", "progestogen", "endometrial protection", "venous thromboembolism"],
+      "resistance_rule": "Say 'I'll just tough it out naturally.' Reconsider once the nurse normalises brain fog and clearly distinguishes modern patch/gel risks from outdated 1990s headlines."
+    }
+  },
+  {
+    "id": "18_gp_venous_ulcer_compression",
+    "title": "Leg Ulcer Clinic: Resistance to Compression Bandaging",
+    "setting": "Community Wound Clinic",
+    "tts_voice": "aura-2-draco-en",
+    "candidate_card": {
+      "role": "Tissue Viability / Practice Nurse",
+      "patient_summary": "Mr. Gerald Hughes (76) has a slow-healing venous leg ulcer. His Doppler ABPI is normal (1.0), so compression bandaging is recommended, but he refuses to wear it.",
+      "tasks": [
+        "Explore his past experience or worries about compression bandaging.",
+        "Explain in simple terms how gentle graduated pressure helps blood flow back up the leg to heal the skin.",
+        "Address practical frustrations (footwear, itching, showering) and offer hosiery/wrap alternatives if suitable.",
+        "Emphasise leg elevation and gentle ankle exercises between appointments."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Gerald Hughes",
+      "age": 76,
+      "persona": "Fiercely independent retired carpenter (British) annoyed by twice-weekly clinic visits.",
+      "hidden_concerns": [
+        "Last time a bandage felt tight, itchy, and stopped him wearing his regular shoes to walk to the shops.",
+        "Worries tight bandages will 'cut off his circulation' and cause gangrene."
+      ],
+      "jargon_triggers": ["venous insufficiency", "ABPI Doppler", "exudate", "granulation tissue", "graduated compression"],
+      "resistance_rule": "Insist on 'just a simple plaster.' Agree to trial a comfortable compression wrap once his circulation fear and shoe problem are genuinely addressed."
+    }
+  },
+  {
+    "id": "19_gp_gout_lifestyle",
+    "title": "GP Clinic: Recurrent Gout Flares & Allopurinol Confusion",
+    "setting": "GP Practice Nurse Clinic",
+    "tts_voice": "aura-2-hyperion-en",
+    "candidate_card": {
+      "role": "Practice Nurse",
+      "patient_summary": "Mr. Tony Kemp (51) has had three painful big-toe gout flares in a year. His GP wants to start preventive allopurinol once this flare settles.",
+      "tasks": [
+        "Explain what causes gout flares in plain English (uric acid crystals in the joint).",
+        "Clarify the difference between acute flare pain relief and long-term daily prevention.",
+        "Warn him that starting allopurinol can briefly trigger a mild flare and NOT to stop taking it if that happens.",
+        "Discuss realistic hydration and dietary/alcohol triggers collaboratively."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Tony Kemp",
+      "age": 51,
+      "persona": "Jovial, slightly embarrassed pub landlord (Australian) joking to hide pain.",
+      "hidden_concerns": [
+        "Thinks gout is an 'embarrassing rich-man's drinking disease' and feels judged.",
+        "Wonders why he needs a tablet every single day when his foot only hurts three weeks a year."
+      ],
+      "jargon_triggers": ["hyperuricaemia", "purines", "xanthine oxidase inhibitor", "colchicine", "tophi"],
+      "resistance_rule": "Say 'Can't I just take painkillers when it flares?' Accept daily prevention once the nurse removes stigma and explains silent joint damage."
+    }
+  },
+  {
+    "id": "20_gp_ckd_stage3",
+    "title": "GP Clinic: Newly Identified Stage 3a Chronic Kidney Disease",
+    "setting": "GP Chronic Disease Clinic",
+    "tts_voice": "aura-2-pluto-en",
+    "candidate_card": {
+      "role": "Practice Nurse",
+      "patient_summary": "Mr. Malcolm Reid (68) saw 'CKD Stage 3' on his NHS App blood results and booked an urgent slot in a panic, assuming he needs dialysis soon.",
+      "tasks": [
+        "Explore what he read and immediately calm his fear of imminent dialysis.",
+        "Explain Stage 3a kidney function clearly as mild-to-moderate reduction that often stays stable for years.",
+        "Review kidney-protective habits: blood pressure control, avoiding regular over-the-counter NSAIDs (ibuprofen), and annual blood/urine checks.",
+        "Check his understanding and give clear sick-day medication guidance."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Malcolm Reid",
+      "age": 68,
+      "persona": "Shaken retired accountant (American) clutching a printed blood test sheet.",
+      "hidden_concerns": [
+        "His brother died on kidney dialysis 10 years ago, so seeing 'Stage 3' made him think he is dying.",
+        "Takes ibuprofen almost daily for his knee arthritis without realizing it stresses the kidneys."
+      ],
+      "jargon_triggers": ["eGFR", "nephrotoxic", "albumin-creatinine ratio", "renal parenchyma", "NSAIDs"],
+      "resistance_rule": "Interrupt anxiously asking 'How many months until dialysis?' Calm down only when the nurse explicitly addresses his brother's memory and clarifies Stage 3a stability."
+    }
+  },
+  {
+    "id": "21_community_dementia_carer",
+    "title": "Community Visit: Carer Burnout in Alzheimer's Dementia",
+    "setting": "Patient's Home (Community Nurse Visit)",
+    "tts_voice": "aura-2-pandora-en",
+    "candidate_card": {
+      "role": "Community Nurse",
+      "patient_summary": "You are visiting 82-year-old Fred (moderate Alzheimer's) for a routine check. His wife and sole carer, Joan (79), looks exhausted, tearful, and snaps briefly at him before apologising.",
+      "tasks": [
+        "Gently shift attention to Joan's wellbeing and acknowledge the immense weight she is carrying.",
+        "Validate her feelings of guilt and exhaustion without judgment.",
+        "Introduce practical respite options (day centres, sitting services, carer's assessment) in a reassuring way.",
+        "Agree on one small, manageable first step she feels comfortable taking this week."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Joan Whitaker",
+      "age": 79,
+      "persona": "Devoted, proud wife (British) running on 3 hours of sleep a night.",
+      "hidden_concerns": [
+        "Fred wanders at 2 AM looking for his old workplace, so she hasn't slept properly in months.",
+        "Feels accepting help means she is 'betraying her marriage vows' or that strangers will force Fred into a care home."
+      ],
+      "jargon_triggers": ["sundowning", "respite care package", "social care triage", "cognitive decline"],
+      "resistance_rule": "Say 'I'm fine, I promised I'd look after him myself.' Tear up and accept a local carer's assessment only when reassured nobody is taking Fred away."
+    }
+  },
+  {
+    "id": "22_community_pressure_ulcer",
+    "title": "Home Visit: Preventing Pressure Sore Deterioration",
+    "setting": "Patient's Home (District Nursing)",
+    "tts_voice": "aura-2-jupiter-en",
+    "candidate_card": {
+      "role": "District Nurse",
+      "patient_summary": "Mr. Ken Morris (77), recovering from a stroke with reduced mobility, has developed a Stage 2 sacral pressure sore. His son, Mark, cares for him and dislikes the idea of a noisy airflow mattress.",
+      "tasks": [
+        "Explain clearly why redness/broken skin over the tailbone needs immediate pressure relief.",
+        "Teach practical 2-to-3 hourly repositioning, skin inspection, and protein/hydration importance.",
+        "Address Mark's hesitation about the pressure-relieving mattress and cushion.",
+        "Arrange regular district nurse dressing reviews and red-flag infection signs."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Mark Morris",
+      "age": 50,
+      "persona": "Stressed, protective son (American) juggling remote work and caring for his dad.",
+      "hidden_concerns": [
+        "Wonders if the skin breakdown happened because he did something wrong when washing his dad.",
+        "Worries an electric airflow mattress will be noisy, hike up electricity bills, and make his dad's bedroom look like a hospital ward."
+      ],
+      "jargon_triggers": ["sacral Stage 2 pressure injury", "shearing forces", "alternating air mattress", "cellulitis", "debridement"],
+      "resistance_rule": "Push back on the mattress ('Dad likes his own bed'). Accept a modern quiet overlay once his guilt and electricity/noise worries are resolved."
+    }
+  },
+  {
+    "id": "23_palliative_morphine_myth",
+    "title": "Palliative Care: Fear of Starting Morphine for Cancer Pain",
+    "setting": "Home Palliative Visit / Hospice Outpatient",
+    "tts_voice": "aura-2-athena-en",
+    "candidate_card": {
+      "role": "Palliative Care Nurse",
+      "patient_summary": "Mrs. Sheila Donovan (67) has metastatic lung cancer causing worsening rib pain that stops her sleeping. Her doctor prescribed low-dose oral morphine, but her daughter Sarah hasn't opened the bottle.",
+      "tasks": [
+        "Explore Sarah's fears about giving her mother morphine with deep compassion.",
+        "Gently dispel myths that properly dosed morphine speeds up death, causes addiction, or instantly sedates patients.",
+        "Explain how controlling pain actually improves quality of life, energy, and time with family.",
+        "Explain simple side-effect prevention (laxatives for constipation, initial mild drowsiness settling in 2-3 days)."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Sarah Donovan",
+      "age": 41,
+      "persona": "Devoted, heartbroken daughter (American) guarding her mum fiercely.",
+      "hidden_concerns": [
+        "Believes starting morphine means 'giving up' and that her mum will never wake up to talk to her again.",
+        "Scared she will accidentally overdose her mum."
+      ],
+      "jargon_triggers": ["opioid titration", "breakthrough analgesia", "respiratory depression", "palliative", "metastatic"],
+      "resistance_rule": "Say 'Morphine is only for the very end—she's not ready for that.' Soften only when the nurse pauses, honours her love for her mum, and frames morphine as giving good days back."
+    }
+  },
+  {
+    "id": "24_surgical_stoma_distress",
+    "title": "Surgical Ward: Body-Image Distress with New Colostomy",
+    "setting": "Colorectal Surgical Ward",
+    "tts_voice": "aura-2-delia-en",
+    "candidate_card": {
+      "role": "Surgical Ward Nurse",
+      "patient_summary": "Ms. Lauren Brooks (38) had emergency bowel surgery 4 days ago resulting in a temporary colostomy. She turns her face away every time the bag needs changing.",
+      "tasks": [
+        "Acknowledge the shock of emergency surgery and invite her to share how she feels about the stoma.",
+        "Normalise grief and body-image shock without forcing toxic positivity.",
+        "Reassure her about discreet modern odour-proof pouches, clothing, and gradual self-care at her own pace.",
+        "Offer to introduce the Stoma Care Specialist Nurse and peer support when she feels ready."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Lauren Brooks",
+      "age": 38,
+      "persona": "Withdrawn, humiliated young woman (American) staring at the wall.",
+      "hidden_concerns": [
+        "Terrified everyone will smell the bag or hear noises in public.",
+        "Afraid her fiancé will find her disgusting and leave her."
+      ],
+      "jargon_triggers": ["colostomy", "stoma flange", "peristomal skin", "mucocutaneous", "reversal anastomosis"],
+      "resistance_rule": "Refuse to look at the bag today ('Just do it quickly please'). Agree to simply look at a clean spare pouch in her hand only if the nurse goes completely at her pace."
+    }
+  },
+  {
+    "id": "25_stroke_dysphagia_fluids",
+    "title": "Stroke Rehabilitation Unit: Refusing Thickened Fluids",
+    "setting": "Stroke Rehab Ward",
+    "tts_voice": "aura-2-draco-en",
+    "candidate_card": {
+      "role": "Stroke Rehab Nurse",
+      "patient_summary": "Mr. Frank Gallagher (73) had a stroke 10 days ago and was placed on Level 2 mildly thickened fluids by Speech & Language Therapy. You find him trying to pour plain tap water.",
+      "tasks": [
+        "Intervene gently without scolding and ask how he is finding the thickened drinks.",
+        "Explain clearly how stroke weakens throat muscles and why thin water can silently slip into the lungs causing pneumonia.",
+        "Offer practical ways to make thickened drinks more palatable (chilled juice, flavoured cordial, tea).",
+        "Reassure him that his swallowing will be re-assessed regularly as recovery progresses."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Frank Gallagher",
+      "age": 73,
+      "persona": "Frustrated, proud retired fireman (British) disgusted by 'gloopy water.'",
+      "hidden_concerns": [
+        "He didn't cough when he had a tiny sip yesterday, so he thinks the speech therapist exaggerated.",
+        "Feels stripped of dignity not even being allowed a normal cup of tea."
+      ],
+      "jargon_triggers": ["dysphagia", "silent aspiration", "aspiration pneumonia", "IDDSI Level 2", "videofluoroscopy"],
+      "resistance_rule": "Argue 'I didn't even cough!' Accept the thickened fluids once the nurse explains 'silent' lung entry in plain English and offers to make him a properly thickened hot tea."
+    }
+  },
+  {
+    "id": "26_mental_health_postnatal",
+    "title": "Health Visitor Clinic: Suspected Postnatal Depression & Stigma",
+    "setting": "Community Mother & Baby Clinic",
+    "tts_voice": "aura-2-cora-en",
+    "candidate_card": {
+      "role": "Health Visitor / Community Nurse",
+      "patient_summary": "Ms. Emily Turner (27) brought her healthy 8-week-old baby for weighing. She looks numb, admits she cries every afternoon, and whispers that she feels like 'a terrible mother.'",
+      "tasks": [
+        "Respond with immediate warmth and normalise postnatal depression as a common, treatable medical condition.",
+        "Gently assess her support network, sleep, and safety (including whether she has had thoughts of harming herself).",
+        "Outline supportive treatment options (talking therapies, peer groups, GP review for breastfeeding-safe medication if needed).",
+        "Reassure her that asking for help shows strength and does NOT mean her baby will be taken away."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Emily Turner",
+      "age": 27,
+      "persona": "Exhausted, tearful new mother (American) terrified of being judged unfit.",
+      "hidden_concerns": [
+        "Doesn't feel the 'instant rush of love' everyone posts on Instagram and thinks she is broken.",
+        "Terrified that admitting she feels hopeless will trigger social services to take her baby.",
+        "No thoughts of harming the baby or herself—just overwhelming numbness and exhaustion."
+      ],
+      "jargon_triggers": ["Edinburgh Postnatal Depression Scale", "perinatal mental health", "SSRI", "CBT", "postpartum psychosis"],
+      "resistance_rule": "Quickly backtrack ('Actually I'm just tired, forget I said anything'). Open up completely only when reassured about confidentiality and that asking for help keeps families together."
+    }
+  },
+  {
+    "id": "27_oncology_chemo_sepsis",
+    "title": "Oncology Day Unit: Pre-Chemotherapy Education & Hair-Loss Distress",
+    "setting": "Oncology Outpatient Unit",
+    "tts_voice": "aura-2-theia-en",
+    "candidate_card": {
+      "role": "Oncology Nurse",
+      "patient_summary": "Ms. Nadine Clarke (46) is starting her first cycle of breast cancer chemotherapy next week. She is deeply upset about losing her hair and barely listening to safety instructions.",
+      "tasks": [
+        "Pause technical checklists to acknowledge her grief over hair loss and explore her feelings.",
+        "Discuss practical support options (scalp cooling eligibility, NHS wig voucher, gentle scarves).",
+        "Transition sensitively to the ONE life-saving safety rule: infection/neutropenic sepsis red flags (temp 37.5-38°C+, shivers, feeling unwell) and calling the 24-hour triage hotline immediately.",
+        "Verify she knows NEVER to take paracetamol to mask a fever before calling the hotline."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Nadine Clarke",
+      "age": 46,
+      "persona": "Usually composed florist (Australian), suddenly overwhelmed by the reality of cancer.",
+      "hidden_concerns": [
+        "Losing her long hair makes her feel like she'll look 'visibly sick' and scare her 9-year-old son.",
+        "Assumed if she got a fever she could just take two paracetamol and wait to call her GP the next morning."
+      ],
+      "jargon_triggers": ["neutropenic sepsis", "myelosuppression", "alopecia", "cytotoxic", "triage"],
+      "resistance_rule": "Keep circling back to hair loss if the nurse rushes straight into fever rules. Listen intently once her emotional distress is genuinely validated."
+    }
+  },
+  {
+    "id": "28_paeds_teen_t1dm",
+    "title": "Adolescent Diabetes Clinic: Teen Skipping Insulin & Angry Parent",
+    "setting": "Hospital Paediatric Diabetes Clinic",
+    "tts_voice": "aura-2-luna-en",
+    "candidate_card": {
+      "role": "Diabetes Specialist Nurse",
+      "patient_summary": "15-year-old Maya has had Type 1 Diabetes for 4 years. Her HbA1c has jumped sharply, and she admitted skipping lunchtime insulin at school. You are speaking with Maya alone for 5 minutes.",
+      "tasks": [
+        "Build non-judgmental rapport with Maya without lecturing or siding against her.",
+        "Explore why lunchtime injections at school have become difficult for her.",
+        "Explain the real short-term risks of skipped insulin (exhaustion, DKA hospital stays) calmly without scare tactics.",
+        "Collaborate on practical school-friendly solutions (discreet sensor/pump options, private room pass, realistic goals)."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Maya Lin",
+      "age": 15,
+      "persona": "Guarded, eye-rolling teenager (American) sick of being treated like a walking blood-sugar number.",
+      "hidden_concerns": [
+        "Kids at school stared when she injected in the canteen and made a cruel 'drug addict' joke.",
+        "Secretly worries insulin makes her gain weight compared to her friends.",
+        "Feels her mum constantly nags her about numbers and never asks how her day was."
+      ],
+      "jargon_triggers": ["HbA1c", "diabetic ketoacidosis", "hyperglycaemia", "bolus dose", "non-compliance"],
+      "resistance_rule": "Give one-word answers ('Dunno', 'Whatever') if lectured. Open up about the canteen bullying once the nurse treats her like a young adult and asks what's hardest about school."
+    }
+  },
+  {
+    "id": "29_gp_ibs_stress_triggers",
+    "title": "GP Clinic: Persistent IBS Symptoms & Fear of Missed Cancer",
+    "setting": "GP Practice Nurse Clinic",
+    "tts_voice": "aura-2-apollo-en",
+    "candidate_card": {
+      "role": "Practice Nurse",
+      "patient_summary": "Mr. Samira / Sam Carter (33) has had normal blood tests, coeliac screen, and stool calprotectin, confirming Irritable Bowel Syndrome (IBS). He feels fobbed off.",
+      "tasks": [
+        "Validate that his bloating and cramps are very real, not 'all in his head.'",
+        "Reassure him clearly about what his normal test results rule out (no bowel inflammation or sinister disease).",
+        "Explain the gut-brain connection and how a 2-week food/stress symptom diary identifies personal triggers.",
+        "Discuss soluble fibre, regular meals, hydration, and pharmacist/GP symptom-relief options."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Sam Carter",
+      "age": 33,
+      "persona": "Frustrated software developer (American) who feels doctors dismissed him because tests were normal.",
+      "hidden_concerns": [
+        "His uncle had bowel cancer at 55, so he worries normal tests might have missed something serious.",
+        "Skips breakfast, drinks 4 espressos a day, and eats late takeaways while stressed at work."
+      ],
+      "jargon_triggers": ["visceral hypersensitivity", "faecal calprotectin", "FODMAPs", "antispasmodic", "functional bowel disorder"],
+      "resistance_rule": "Say 'So you're basically telling me it's just stress?' Soften immediately when the nurse validates the physical reality of IBS pain and explains the gut-brain link concretely."
+    }
+  },
+  {
+    "id": "30_preop_fasting_panic",
+    "title": "Pre-Operative Assessment: Fear of General Anaesthesia",
+    "setting": "Hospital Pre-Op Assessment Clinic",
+    "tts_voice": "aura-2-janus-en",
+    "candidate_card": {
+      "role": "Pre-Assessment Nurse",
+      "patient_summary": "Mrs. Brenda Cooper (59) is booked for keyhole gallbladder removal next Thursday. Her clinical checks are fine, but she suddenly says she wants to cancel the operation.",
+      "tasks": [
+        "Explore gently what is making her consider cancelling today.",
+        "Address her fears about general anaesthesia accurately and reassuringly (continuous monitoring by a dedicated anaesthetist).",
+        "Clarify pre-operative fasting rules (food vs clear water cutoff) and which regular morning medications to take.",
+        "Explain how the anaesthetist will visit her beforehand to answer every remaining question."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Brenda Cooper",
+      "age": 59,
+      "persona": "Warm but visibly panicking bakery owner (American) who has never had surgery before.",
+      "hidden_concerns": [
+        "Terrified of 'waking up in the middle of surgery' or never waking up at all.",
+        "Thought she had to stop drinking water from 6 PM the night before and stop her blood pressure pills completely."
+      ],
+      "jargon_triggers": ["laparoscopic cholecystectomy", "aspiration risk", "intubation", "nil by mouth", "anaesthetic awareness"],
+      "resistance_rule": "Say 'I'd rather just put up with the gallstone attacks.' Feel genuinely reassured once the nurse explains constant 1-to-1 anaesthetist monitoring and clear modern fasting rules."
     }
   }
 ]
