@@ -96,3 +96,20 @@ async def create_speaking_token(req: SpeakingSessionRequest):
 async def grade_writing(req: WritingGradeRequest):
     result = await grade_writing_letter(req.case_notes, req.recipient, req.letter_text)
     return result.model_dump()
+    from mock_generator import MOCKS_DIR, generate_listening_mock, generate_reading_mock
+
+@app.get("/api/mocks/{mock_type}")
+def list_generated_mocks(mock_type: str):
+    prefix = f"{mock_type}_"
+    files = sorted(MOCKS_DIR.glob(f"{prefix}*.json"), reverse=True)
+    return [json.loads(f.read_text()) for f in files]
+
+@app.post("/api/mocks/generate/reading")
+async def trigger_reading_mock(topic: str = "Post-Operative Pain & Opioid Stewardship", article_url: str | None = None):
+    mock = await generate_reading_mock(topic=topic, article_url=article_url)
+    return mock.model_dump()
+
+@app.post("/api/mocks/generate/listening")
+async def trigger_listening_mock(synthesize_audio: bool = True):
+    mock = await generate_listening_mock(synthesize_audio=synthesize_audio)
+    return mock.model_dump()
