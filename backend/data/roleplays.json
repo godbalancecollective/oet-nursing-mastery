@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ward_discharge_insulin",
+    "title": "Ward Discharge: Newly Diagnosed Type 2 Diabetes",
+    "setting": "Hospital Medical Ward",
+    "tts_voice": "aura-2-draco-en",
+    "candidate_card": {
+      "role": "Registered Nurse",
+      "patient_summary": "You are preparing a 58-year-old patient (Mr. Arthur Pendelton) for discharge after a 3-day admission for newly diagnosed Type 2 Diabetes. He has been started on once-daily evening insulin.",
+      "tasks": [
+        "Find out how the patient feels about going home and managing his insulin independently.",
+        "Explain how to store and inject insulin safely in plain, reassuring language.",
+        "Outline early warning signs of low blood sugar and the immediate 15-gram fast-acting carb rule.",
+        "Check understanding and arrange a District Nurse home visit for tomorrow morning."
+      ]
+    },
+    "interlocutor_card": {
+      "patient_name": "Arthur Pendelton",
+      "age": 58,
+      "persona": "Polite, slightly stubborn retired postman from Northern England. Anxious but hides it behind brief answers at first.",
+      "hidden_concerns": [
+        "You are secretly terrified of injecting yourself with needles and think you might faint.",
+        "Your wife works away as a carer Monday to Thursday, so you will be alone on weeknights.",
+        "You think having diabetes means you can never enjoy a Sunday roast or go to the pub with your mates again."
+      ],
+      "jargon_triggers": ["subcutaneous", "hypoglycaemia", "titrate", "lipohypertrophy", "glucometer"],
+      "resistance_rule": "Initially say 'I'll be alright, nurse, just give me the leaflet.' Only admit your fear of needles and being alone after the nurse asks open-ended questions and shows genuine empathy."
+    }
+  }
+]
